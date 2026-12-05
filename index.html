@@ -2,976 +2,1030 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SchoolHub | مدرسه هوشمند</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Persian Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            background: #fffaff;
-            color: #37304b;
-        }
-
-        /* =========================
-           HEADER & HERO
-        ========================= */
-
-        .top-area {
-            position: relative;
-            min-height: 690px;
-            overflow: hidden;
-
-            background-image: url("assets/images/hero-background.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        /* NAVBAR */
-
-        .navbar {
-            width: 96%;
-            max-width: 1400px;
-            margin: 18px auto 0;
-            padding: 14px 28px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            background: #101a4b;
-            border-radius: 60px;
-
-            position: relative;
-            z-index: 5;
-
-            box-shadow: 0 8px 25px #101a4b22;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            color: white;
-            font-size: 25px;
-            font-weight: 900;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #ed7cae;
-        }
-
-        .logo-icon {
-            width: 43px;
-            height: 43px;
-            border-radius: 14px;
-
-            background: #f7a9cb;
-            color: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 35px;
-        }
-
-        .nav-links a {
-            color: #e6e3f1;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: .3s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #f28ab9;
-        }
-
-        .nav-links a.active {
-            border-bottom: 2px solid #f28ab9;
-            padding-bottom: 8px;
-        }
-
-        .nav-login {
-            text-decoration: none;
-            color: #51416f;
-            background: #fff8fc;
-
-            padding: 12px 23px;
-            border-radius: 30px;
-
-            font-size: 13px;
-            font-weight: 700;
-
-            transition: .3s;
-        }
-
-        .nav-login:hover {
-            background: #f8d8e8;
-            transform: translateY(-3px);
-        }
-
-        /* HERO */
-
-        .hero {
-            width: 90%;
-            max-width: 1250px;
-            min-height: 500px;
-            margin: auto;
-
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 30px;
-
-            direction: ltr;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-text {
-            direction: rtl;
-            text-align: right;
-            padding: 35px 0;
-        }
-
-        .hero-title {
-            color: #d77a9f;
-            font-size: clamp(36px, 4vw, 53px);
-            font-weight: 900;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        .hero-title span {
-            color: #d77a9f;
-        }
-
-        .hero-description {
-            color: #514b60;
-            font-size: 15px;
-            line-height: 2.4;
-            margin-bottom: 28px;
-        }
-
-        .main-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-
-            padding: 13px 29px;
-            border-radius: 30px;
-
-            background: #e98bb8;
-            color: white;
-            text-decoration: none;
-
-            font-size: 14px;
-            font-weight: 700;
-
-            box-shadow: 0 9px 20px #e98bb844;
-            transition: .3s;
-        }
-
-        .main-button:hover {
-            background: #dc70a4;
-            transform: translateY(-4px);
-        }
-
-        .hero-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 35px;
-        }
-
-        .hero-strip span {
-            color: #625b70;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .hero-strip i {
-            color: #a98bd4;
-            margin-left: 6px;
-        }
-
-        .hero-image-area {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 450px;
-        }
-
-        .graduation-image {
-            width: 100%;
-            max-width: 540px;
-            height: auto;
-            object-fit: contain;
-            position: relative;
-            z-index: 2;
-        }
-
-        .decoration {
-            position: absolute;
-            color: #e98bb8;
-            font-size: 30px;
-        }
-
-        .decoration.one {
-            top: 45px;
-            right: 50px;
-        }
-
-        .decoration.two {
-            bottom: 55px;
-            left: 35px;
-            color: #a98bd4;
-        }
-
-        /* =========================
-           ROLE PANELS
-        ========================= */
-
-        .panels-section {
-            padding: 55px 5% 85px;
-            background: #fffaff;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-heading h2 {
-            color: #51416f;
-            font-size: 30px;
-            font-weight: 900;
-            margin-bottom: 15px;
-        }
-
-        .section-heading h2 span {
-            color: #e77eae;
-        }
-
-        .section-heading p {
-            color: #8a8095;
-            font-size: 14px;
-            line-height: 2;
-        }
-
-        .panels-container {
-            width: 100%;
-            max-width: 1250px;
-            margin: auto;
-
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .panel-card {
-            height: 310px;
-            min-height: 310px;
-
-            position: relative;
-            overflow: hidden;
-
-            border-radius: 28px;
-            padding: 22px 18px;
-
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto auto auto 1fr;
-
-            align-items: center;
-            text-align: right;
-
-            text-decoration: none;
-            color: #51416f;
-
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-
-            box-shadow: 0 12px 35px #59436d12;
-            transition: .35s;
-        }
-
-        .panel-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 20px 40px #59436d22;
-        }
-
-        /* PANEL BACKGROUNDS */
-
-        .admin-card {
-            background-image: url("assets/images/admin-bg.png");
-        }
-
-        .student-card {
-            background-image: url("assets/images/student-bg.png");
-        }
-
-        .parent-card {
-            background-image: url("assets/images/parent-bg.png");
-        }
-
-        /* PANEL ICON */
-
-        .panel-icon {
-            grid-column: 1;
-            grid-row: 1;
-
-            width: 43px;
-            height: 43px;
-            border-radius: 50%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: #ffffffc9;
-            color: #a17bc7;
-            font-size: 19px;
-
-            margin: 0 0 12px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* PANEL TITLE */
-
-        .panel-card h3 {
-            grid-column: 1;
-            grid-row: 2;
-
-            font-size: 17px;
-            font-weight: 900;
-            margin-bottom: 8px;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        /* PANEL DESCRIPTION */
-
-        .panel-card p {
-            grid-column: 1;
-            grid-row: 3;
-
-            font-size: 12px;
-            line-height: 2;
-            color: #766b83;
-
-            max-width: 190px;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        /* PANEL BUTTON */
-
-        .panel-button {
-            grid-column: 1;
-            grid-row: 4;
-
-            justify-self: start;
-            align-self: start;
-
-            margin-top: 13px;
-
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-
-            padding: 9px 19px;
-            border-radius: 25px;
-
-            background: #ffffffdf;
-            color: #8f70b6;
-
-            font-size: 12px;
-            font-weight: 800;
-
-            position: relative;
-            z-index: 2;
-            transition: .3s;
-        }
-
-        .panel-card:hover .panel-button {
-            background: #a98bd4;
-            color: white;
-        }
-
-        /* PANEL CHARACTERS */
-
-        .panel-character {
-            grid-column: 2;
-            grid-row: 1 / 5;
-
-            width: 100%;
-            height: 260px;
-
-            object-fit: contain;
-            object-position: center bottom;
-
-            margin: 0;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        .admin-card .panel-character {
-            width: 100%;
-        }
-
-        .student-card .panel-character {
-            width: 100%;
-        }
-
-        .parent-card .panel-character {
-            width: 100%;
-        }
-
-        /* =========================
-           ABOUT SECTION
-        ========================= */
-
-        .about-section {
-            padding: 65px 20px;
-            text-align: center;
-
-            background: #f8f1ff;
-        }
-
-        .about-section h3 {
-            color: #55446f;
-            font-size: 24px;
-            font-weight: 900;
-            margin-bottom: 18px;
-        }
-
-        .about-section h3 i {
-            color: #f18ab8;
-            margin-left: 8px;
-        }
-
-        .about-section p {
-            max-width: 700px;
-            margin: auto;
-
-            color: #81758e;
-            font-size: 14px;
-            line-height: 2.4;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        .footer {
-            background: #514365;
-            color: white;
-            padding: 45px 20px 25px;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-size: 25px;
-            font-weight: 900;
-            margin-bottom: 12px;
-        }
-
-        .footer-logo span {
-            color: #f3a0c6;
-        }
-
-        .footer-slogan {
-            color: #e5d9f0;
-            font-size: 13px;
-            margin-bottom: 23px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .social-links a {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: white;
-            background: #ffffff20;
-            text-decoration: none;
-            transition: .3s;
-        }
-
-        .social-links a:hover {
-            background: #e98bb8;
-            transform: translateY(-4px);
-        }
-
-        .copyright {
-            border-top: 1px solid #ffffff20;
-            padding-top: 20px;
-            color: #d5c9e0;
-            font-size: 11px;
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================= */
-
-        @media (max-width: 900px) {
-
-            .navbar {
-                width: 92%;
-                padding: 13px 20px;
-            }
-
-            .nav-links {
-                gap: 17px;
-            }
-
-            .hero {
-                width: 92%;
-                gap: 10px;
-            }
-
-            .hero-title {
-                font-size: 38px;
-            }
-
-            .panels-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-        }
-
-        @media (max-width: 650px) {
-
-            .navbar {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 18px;
-            }
-
-            .nav-links {
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 17px;
-            }
-
-            .nav-login {
-                display: none;
-            }
-
-            .top-area {
-                background-position: center;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding-top: 25px;
-            }
-
-            .hero-text {
-                padding-bottom: 0;
-                text-align: center;
-            }
-
-            .hero-title {
-                font-size: 35px;
-            }
-
-            .hero-description {
-                font-size: 14px;
-            }
-
-            .hero-strip {
-                justify-content: center;
-                gap: 13px;
-            }
-
-            .hero-image-area {
-                min-height: 300px;
-            }
-
-            .graduation-image {
-                max-width: 390px;
-            }
-
-            .panels-section {
-                padding: 55px 6%;
-            }
-
-            .section-heading h2 {
-                font-size: 24px;
-            }
-
-            .panels-container {
-                grid-template-columns: 1fr;
-                max-width: 390px;
-            }
-
-            .panel-card {
-                height: 290px;
-                min-height: 290px;
-                padding: 18px 14px;
-            }
-
-            .panel-character {
-                height: 235px;
-            }
-
-            .panel-card h3 {
-                font-size: 15px;
-            }
-
-            .panel-card p {
-                font-size: 11px;
-            }
-
-            .about-section h3 {
-                font-size: 20px;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نگاهی نو | سامانه هوشمند آموزشی</title>
+
+<script>
+  try {
+    const saved = localStorage.getItem('negaahi-no-theme');
+    const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || preferred);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  color-scheme: light;
+  --ink: #3B2A20;
+  --ink-soft: #6E5544;
+  --accent: #A66A3F;
+  --accent-strong: #78452F;
+  --gold: #D6A45F;
+  --cream: #F3E8D5;
+  --paper: #FBF7EF;
+  --surface: #FFFDF8;
+  --surface-soft: #EAD9C2;
+  --border: #D9C3A8;
+  --shadow: 0 12px 30px #56391f18;
+  --nav-bg: linear-gradient(110deg, #39271F, #60402D, #39271F);
+  --page-bg: #F8F1E6;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F3E8D5;
+  --ink-soft: #D1B99D;
+  --accent: #D6A45F;
+  --accent-strong: #E5BC83;
+  --gold: #C58D4D;
+  --cream: #302720;
+  --paper: #211C18;
+  --surface: #302720;
+  --surface-soft: #49382B;
+  --border: #66503D;
+  --shadow: 0 12px 30px #00000038;
+  --nav-bg: linear-gradient(110deg, #171310, #30231B, #171310);
+  --page-bg: #211C18;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* NAVBAR */
+
+.top-area {
+  background: var(--page-bg);
+  padding: 12px 2%;
+}
+
+.navbar {
+  max-width: 1500px;
+  min-height: 76px;
+  margin: auto;
+  padding: 12px 22px 12px 28px;
+  background: var(--nav-bg);
+  border-radius: 50px;
+  color: #FFF9F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 900;
+  white-space: nowrap;
+  color: white;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #D6A45F, #A66A3F);
+  color: #2E2119;
+  font-size: 25px;
+}
+
+.logo span,
+.footer-logo span {
+  color: #E5BC83;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  color: #F3E8D5;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #E5BC83;
+}
+
+.nav-links a.active {
+  border-bottom: 3px solid #D6A45F;
+  padding-bottom: 12px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-login {
+  color: #3B2A20;
+  background: #F3E8D5;
+  border-radius: 40px;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: .3s;
+}
+
+.nav-login:hover {
+  background: #E5BC83;
+  transform: translateY(-2px);
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #E5BC8366;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #F3E8D5;
+  background: #FFFFFF12;
+  cursor: pointer;
+  font-size: 17px;
+  transition: .25s;
+}
+
+.theme-toggle:hover {
+  background: #FFFFFF25;
+  transform: rotate(-12deg);
+}
+
+/* HERO BACKGROUND */
+
+.hero {
+  max-width: 1450px;
+  min-height: 480px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  direction: rtl;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      270deg,
+      rgba(251,247,239,.97) 0%,
+      rgba(251,247,239,.88) 1%,
+      rgba(251,247,239,.42) 45%,
+      rgba(251,247,239,.08) 70%
+    ),
+    url("assets/images/library-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: var(--shadow);
+  transition: background .3s ease;
+}
+
+html[data-theme="dark"] .hero {
+  background:
+    linear-gradient(
+      270deg,
+      rgba(33,28,24,.97) 0%,
+      rgba(33,28,24,.87) 35%,
+      rgba(33,28,24,.48) 65%,
+      rgba(33,28,24,.15) 100%
+    ),
+    url("assets/images/library-hero.png");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-text {
+  direction: rtl;
+  text-align: right;
+  width: 58%;
+  padding: 45px;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid var(--border);
+}
+
+.hero-title {
+  font-size: clamp(32px, 4vw, 53px);
+  font-weight: 900;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 20px 0 10px;
+}
+
+.hero-title span {
+  color: var(--accent);
+}
+
+.hero-description {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 2.2;
+  margin-bottom: 25px;
+}
+
+.main-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 35px;
+  border-radius: 50px;
+  color: #FFF9F0;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  background: linear-gradient(120deg, #B77A4B, #78452F);
+  box-shadow: 0 9px 22px #78452F35;
+  transition: .3s;
+}
+
+.main-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 28px #78452F55;
+}
+
+.hero-strip {
+  max-width: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 12px;
+  margin-top: 25px;
+}
+
+.hero-strip span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.hero-strip i {
+  color: var(--accent);
+  margin-left: 5px;
+}
+
+/* PANELS */
+
+.panels-section {
+  padding: 55px 4% 75px;
+  background: var(--page-bg);
+  transition: background .3s ease;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading small {
+  color: var(--accent);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.panels-container {
+  max-width: 1350px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.panel-card {
+  position: relative;
+  min-height: 290px;
+  padding: 30px 25px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: .35s ease;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.panel-card::before,
+.panel-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #FFFFFF35;
+  z-index: -1;
+}
+
+.panel-card::before {
+  width: 220px;
+  height: 220px;
+  left: -80px;
+  bottom: -120px;
+}
+
+.panel-card::after {
+  width: 170px;
+  height: 170px;
+  right: -85px;
+  top: -90px;
+}
+
+.panel-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px #39271F30;
+}
+
+.admin-card {
+  background: linear-gradient(145deg, #E9D7BE, #D9B995);
+}
+
+.student-card {
+  background: linear-gradient(145deg, #F1DFC5, #E7CDAA);
+}
+
+.parent-card {
+  background: linear-gradient(145deg, #E6D8C5, #D7C2A5);
+}
+
+html[data-theme="dark"] .admin-card {
+  background: linear-gradient(145deg, #554131, #493629);
+}
+
+html[data-theme="dark"] .student-card {
+  background: linear-gradient(145deg, #5A4030, #493226);
+}
+
+html[data-theme="dark"] .parent-card {
+  background: linear-gradient(145deg, #4E4437, #40372D);
+}
+
+.panel-icon {
+  width: 85px;
+  height: 85px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  margin-bottom: 17px;
+  box-shadow: 0 8px 20px #39271F18;
+  background: var(--surface);
+  color: var(--accent-strong);
+}
+
+.panel-card h3 {
+  font-size: 22px;
+  font-weight: 900;
+  margin: 5px 0 10px;
+  color: #3B2A20;
+}
+
+.panel-card p {
+  color: #624B3A;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 20px;
+}
+
+html[data-theme="dark"] .panel-card h3 {
+  color: #FFF3E2;
+}
+
+html[data-theme="dark"] .panel-card p {
+  color: #E4CFB5;
+}
+
+.panel-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 220px;
+  padding: 13px 20px;
+  border-radius: 40px;
+  background: linear-gradient(120deg, #B77A4B, #78452F);
+  color: #FFF9F0;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px #78452F35;
+  transition: .3s;
+}
+
+.panel-card:hover .panel-button {
+  box-shadow: 0 10px 25px #78452F55;
+  transform: scale(1.03);
+}
+
+/* ABOUT */
+
+.about-section {
+  background: var(--surface-soft);
+  padding: 35px 20px;
+  text-align: center;
+  transition: background .3s ease;
+}
+
+.about-section h3 {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.about-section p {
+  max-width: 700px;
+  margin: 12px auto 0;
+  color: var(--ink-soft);
+  line-height: 2.2;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: var(--nav-bg);
+  color: #FFF9F0;
+  padding: 35px 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-content {
+  max-width: 1350px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.footer-slogan {
+  color: #E5C9A5;
+  font-size: 15px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 39px;
+  height: 39px;
+  border: 1px solid #FFFFFF70;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.social-links a:hover {
+  background: #A66A3F;
+  border-color: #D6A45F;
+  transform: translateY(-4px);
+}
+
+.copyright {
+  color: #D8C3A9;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero-text {
+    width: 68%;
+  }
+
+  .panels-container {
+    gap: 15px;
+  }
+}
+
+@media(max-width:700px) {
+  .navbar {
+    border-radius: 22px;
+    padding: 12px 15px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-right: auto;
+  }
+
+  .nav-login {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero {
+    min-height: 440px;
+    background-position: center;
+    border-radius: 18px;
+  }
+
+  .hero-text {
+    width: 100%;
+    padding: 30px 22px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-strip {
+    border-radius: 20px;
+  }
+
+  .panels-section {
+    padding: 45px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .panels-container {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+  }
+
+  .panel-card {
+    min-height: 250px;
+  }
+
+  .footer-content {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Teacher portal card - matching the warm school palette */
+.teacher-card {
+  background: linear-gradient(135deg, #F7EBDD, #EAD6BC) !important;
+  border: 1px solid #E5D2BA !important;
+}
+.teacher-card .panel-icon {
+  background: #FFF9EF !important;
+  color: #A66A3F !important;
+}
+.teacher-card h3 { color: #4A3325 !important; }
+.teacher-card p { color: #806D5D !important; }
+.teacher-card .panel-button {
+  background: #A66A3F !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .teacher-card {
+  background: linear-gradient(135deg, #3B3027, #302720) !important;
+  border-color: #59483A !important;
+}
+html[data-theme="dark"] .teacher-card h3 { color: #F4E9DA !important; }
+html[data-theme="dark"] .teacher-card p { color: #C0AD99 !important; }
+
+</style>
 </head>
 
 <body>
 
-    <!-- =========================
-         HEADER
-    ========================= -->
+<!-- HEADER -->
 
-    <header class="top-area" id="home">
+<header class="top-area" id="home">
 
-        <!-- NAVBAR -->
+<nav class="navbar">
 
-        <nav class="navbar">
+  <a href="#home" class="logo">
+    <div class="logo-icon">
+      <i class="fa-solid fa-graduation-cap"></i>
+    </div>
 
-            <a href="#home" class="logo">
+    <div>
+      نگاهی <span>نو</span>
+    </div>
+  </a>
 
-                <div class="logo-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+  <div class="nav-links">
+    <a href="#home" class="active">خانه</a>
+    <a href="#panels">امکانات</a>
+    <a href="#about">درباره ما</a>
+    <a href="#contact">تماس با ما</a>
+  </div>
 
-                <div>
-                    School<span>Hub</span>
-                </div>
+  <div class="nav-actions">
 
-            </a>
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      type="button"
+      aria-label="تغییر حالت روشن و تاریک"
+      title="تغییر حالت روشن و تاریک">
 
-            <div class="nav-links">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
 
-                <a href="#home" class="active">خانه</a>
-                <a href="#panels">امکانات</a>
-                <a href="#about">درباره ما</a>
-                <a href="#contact">تماس با ما</a>
+    </button>
 
-            </div>
+    <a href="#panels" class="nav-login">
+      ورود به سامانه
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
 
-            <a href="#panels" class="nav-login">
+  </div>
 
-                <i class="fa-solid fa-chevron-right ml-2"></i>
-                ورود به سامانه
+</nav>
 
-            </a>
+<!-- HERO -->
 
-        </nav>
+<main class="hero">
 
+  <div class="hero-text">
 
-        <!-- HERO -->
+    <div class="welcome-label">
+      <i class="fa-solid fa-sparkles"></i>
+      نگاهی تازه به دنیای آموزش
+    </div>
 
-        <main class="hero">
+    <h1 class="hero-title">
+      <br>
+      <span>نگاهی نو خوش آمدید ♡</span>
+    </h1>
 
-            <!-- HERO TEXT -->
+    <p class="hero-description">
+      اینجا یادگیری، با نگاهی تازه آغاز می‌شود.
+      <br>
+      با هم می‌آموزیم، رشد می‌کنیم و آینده‌ای روشن‌تر می‌سازیم.
+    </p>
 
-            <div class="hero-text">
+    <a href="#panels" class="main-button">
+      شروع کاوش
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
 
-                <h1 class="hero-title">
-                    <span>خوش آمدید ♡</span>
-                </h1>
+    <div class="hero-strip">
 
-                <p class="hero-description">
-                    همه چیز برای یک تجربه آموزشی بهتر آماده است.
-                    <br>
-                    با هم یاد می‌گیریم، رشد می‌کنیم و آینده‌ای روشن می‌سازیم.
-                </p>
+      <span>
+        <i class="fa-solid fa-star"></i>
+        آینده روشن
+      </span>
 
-                <a href="#panels" class="main-button">
+      <span>
+        <i class="fa-solid fa-users"></i>
+        ارتباط آسان
+      </span>
 
-                    شروع کاوش
-                    <i class="fa-solid fa-arrow-left"></i>
+      <span>
+        <i class="fa-solid fa-graduation-cap"></i>
+        یادگیری هوشمند
+      </span>
 
-                </a>
+    </div>
 
-                <div class="hero-strip">
+  </div>
 
-                    <span>
-                        <i class="fa-solid fa-star"></i>
-                        آینده روشن
-                    </span>
+</main>
 
-                    <span>
-                        <i class="fa-solid fa-users"></i>
-                        ارتباط آسان
-                    </span>
+</header>
 
-                    <span>
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        یادگیری هوشمند
-                    </span>
+<!-- PANELS -->
 
-                </div>
+<section class="panels-section" id="panels">
 
-            </div>
+  <div class="section-heading">
 
+    <small>NEGAHI NO PORTALS</small>
 
-            <!-- HERO IMAGE -->
+    <h2>از کجا می‌خواهید وارد شوید؟</h2>
 
-            <div class="hero-image-area">
+    <p>
+      پنل اختصاصی خود را انتخاب کنید و وارد سامانه شوید.
+    </p>
 
-                <span class="decoration one">♡</span>
-                <span class="decoration two">✦</span>
+  </div>
 
-                <img
-                    src="assets/images/file_000000009f3482469fbbb64b61dd2175.png"
-                    alt="دختر و پسر فارغ التحصیل"
-                    class="graduation-image"
-                >
+  <div class="panels-container">
 
-            </div>
+    <!-- ADMIN -->
 
-        </main>
+    <a href="admin/dashboard.html" class="panel-card admin-card">
 
-    </header>
+      <div class="panel-icon">
+        <i class="fa-solid fa-school"></i>
+      </div>
 
+      <h3>پنل مدیریت مدرسه</h3>
 
-    <!-- =========================
-         ROLE PANELS
-    ========================= -->
+      <p>
+        مدیریت هوشمند مدرسه در یک محیط یکپارچه و آسان
+      </p>
 
-    <section class="panels-section" id="panels">
+      <span class="panel-button">
+        ورود به پنل
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
 
-        <div class="section-heading">
+    </a>
 
-            <h2>
-                از کجا می‌خواهید وارد شوید؟
-            </h2>
+    <!-- STUDENT -->
 
-            <p>
-                لطفاً پنل مورد نظر خود را انتخاب کنید.
-            </p>
+    <a href="student/s_dashboard.html" class="panel-card student-card">
 
-        </div>
+      <div class="panel-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
 
+      <h3>پنل دانش‌آموز</h3>
 
-        <div class="panels-container">
+      <p>
+        همراهی در مسیر یادگیری، پیشرفت و موفقیت تحصیلی
+      </p>
 
+      <span class="panel-button">
+        ورود به پنل
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
 
-            <!-- ADMIN PANEL -->
+    </a>
 
-            <a href="admin/dashboard.html"
-               class="panel-card admin-card">
+    <!-- PARENT -->
 
-                <div class="panel-icon">
-                    <i class="fa-solid fa-school"></i>
-                </div>
+    <a href="parent/p_dashboard.html" class="panel-card parent-card">
 
-                <h3>پنل مدیریت مدرسه</h3>
+      <div class="panel-icon">
+        <i class="fa-solid fa-users"></i>
+      </div>
 
-                <p>
-                    مدیریت کامل مدرسه و کلاس‌ها
-                </p>
+      <h3>پنل اولیا</h3>
 
-                <span class="panel-button">
-                    ورود به پنل
-                    <i class="fa-solid fa-arrow-left"></i>
-                </span>
+      <p>
+        همراهی خانواده در مسیر رشد و موفقیت فرزندان
+      </p>
 
-                <img
-                    src="assets/images/Teacher Cutouts.png"
-                    alt="مدیریت مدرسه"
-                    class="panel-character"
-                >
+      <span class="panel-button">
+        ورود به پنل
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
 
-            </a>
+    </a>
 
+    <!-- TEACHERS -->
+    <a href="teachers/login.html" class="panel-card teacher-card">
+      <div class="panel-icon">
+        <i class="fa-solid fa-chalkboard-user"></i>
+      </div>
+      <h3>پنل اساتید</h3>
+      <p>مدیریت کلاس‌ها، حضور و غیاب و فعالیت‌های آموزشی</p>
+      <span class="panel-button">
+        ورود به پنل
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
+    </a>
 
-            <!-- STUDENT PANEL -->
+  </div>
 
-            <a href="student/dashboard.html"
-               class="panel-card student-card">
+</section>
 
-                <div class="panel-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+<!-- ABOUT -->
 
-                <h3>پنل دانش‌آموز</h3>
+<section class="about-section" id="about">
 
-                <p>
-                    مشاهده نمرات، تکالیف و برنامه درسی
-                </p>
+  <h3>
+    <i class="fa-solid fa-heart" style="color:#D6A45F"></i>
+    نگاهی نو به آموزش، راهی تازه به آینده
+  </h3>
 
-                <span class="panel-button">
-                    ورود به پنل
-                    <i class="fa-solid fa-arrow-left"></i>
-                </span>
+  <p>
+    نگاهی نو با هدف ایجاد ارتباطی آسان میان مدرسه،
+    دانش‌آموزان و خانواده‌ها طراحی شده است.
+    یادگیری، پیشرفت و ارتباط بهتر در یک فضای هوشمند و یکپارچه.
+  </p>
 
-                <img
-                    src="assets/images/Student.png"
-                    alt="دانش‌آموز"
-                    class="panel-character"
-                >
+</section>
 
-            </a>
+<!-- FOOTER -->
 
+<footer class="footer" id="contact">
 
-            <!-- PARENT PANEL -->
+  <div class="footer-content">
 
-            <a href="parent/dashboard.html"
-               class="panel-card parent-card">
+    <div class="footer-logo">
+      <i class="fa-solid fa-graduation-cap" style="color:#D6A45F"></i>
+      نگاهی <span>نو</span>
+    </div>
 
-                <div class="panel-icon">
-                    <i class="fa-solid fa-users"></i>
-                </div>
+    <div class="footer-slogan">
+      ♡ با هم، برای فردایی روشن‌تر
+    </div>
 
-                <h3>پنل اولیا</h3>
+    <div class="social-links">
 
-                <p>
-                    پیگیری وضعیت تحصیلی و مشاهده گزارش‌ها
-                </p>
+      <a href="#" aria-label="Telegram">
+        <i class="fa-brands fa-telegram"></i>
+      </a>
 
-                <span class="panel-button">
-                    ورود به پنل
-                    <i class="fa-solid fa-arrow-left"></i>
-                </span>
+      <a href="#" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
 
-                <img
-                    src="assets/images/Family, Student, and Teacher Trio.png"
-                    alt="خانواده و مدرسه"
-                    class="panel-character"
-                >
+      <a href="#" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
 
-            </a>
+      <a href="#" aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
 
+    </div>
 
-        </div>
+    <div class="copyright">
+      © 2026 نگاهی نو | تمامی حقوق محفوظ است.
+    </div>
 
-    </section>
+  </div>
 
+</footer>
 
-    <!-- =========================
-         ABOUT
-    ========================= -->
+<!-- JAVASCRIPT: DARK / LIGHT MODE -->
 
-    <section class="about-section" id="about">
+<script>
 
-        <h3>
-            <i class="fa-solid fa-heart"></i>
-            یک مدرسه، یک خانواده، یک آینده روشن
-        </h3>
+(() => {
 
-        <p>
-            SchoolHub با هدف ایجاد ارتباطی آسان میان مدرسه،
-            دانش‌آموزان و خانواده‌ها طراحی شده است.
-            یادگیری، پیشرفت و ارتباط بهتر در یک فضای هوشمند.
-        </p>
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
 
-    </section>
+  function applyTheme(theme) {
 
+    root.setAttribute('data-theme', theme);
 
-    <!-- =========================
-         FOOTER
-    ========================= -->
+    const isDark = theme === 'dark';
 
-    <footer class="footer" id="contact">
+    icon.className = isDark
+      ? 'fa-solid fa-sun'
+      : 'fa-solid fa-moon';
 
-        <div class="footer-logo">
+    toggle.setAttribute(
+      'aria-label',
+      isDark ? 'فعال‌سازی حالت روشن' : 'فعال‌سازی حالت تاریک'
+    );
 
-            <i class="fa-solid fa-graduation-cap" style="color:#F3A0C6"></i>
+    toggle.setAttribute(
+      'title',
+      isDark ? 'رفتن به حالت روشن' : 'رفتن به حالت تاریک'
+    );
 
-            School<span>Hub</span>
+  }
 
-        </div>
+  let savedTheme = 'light';
 
-        <div class="footer-slogan">
-            ♡ با هم، برای فردایی روشن‌تر
-<br>Negin Taji | Reyhaneh Ansary | Taha Tayeb | Kasra Parvizy 
-        </div>
+  try {
+    savedTheme = localStorage.getItem('negaahi-no-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light');
+  } catch (error) {
+    savedTheme = 'light';
+  }
 
-        <div class="social-links">
+  applyTheme(savedTheme);
 
-            <a href="#" aria-label="Telegram">
-                <i class="fa-brands fa-telegram"></i>
-            </a>
+  toggle.addEventListener('click', () => {
 
-            <a href="#" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
+    const nextTheme =
+      root.getAttribute('data-theme') === 'dark'
+        ? 'light'
+        : 'dark';
 
-            <a href="#" aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin-in"></i>
-            </a>
+    applyTheme(nextTheme);
 
-            <a href="#" aria-label="YouTube">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
+    try {
+      localStorage.setItem('negaahi-no-theme', nextTheme);
+    } catch (error) {
+      console.warn('امکان ذخیره تم وجود ندارد.');
+    }
 
-        </div>
+  });
 
-        <div class="copyright">
-            © 2026 SchoolHub | تمامی حقوق محفوظ است.
-        </div>
+})();
 
-    </footer>
+</script>
 
 </body>
 </html>
