@@ -1,0 +1,108 @@
+/* Shared Negaahi No theme overrides */
+:root{
+ --nn-bg:#F8F1E6;--nn-surface:#FFFDF8;--nn-surface2:#F3E8D5;
+ --nn-ink:#3B2A20;--nn-muted:#806D5D;--nn-accent:#A66A3F;
+ --nn-gold:#D6A45F;--nn-line:#D9C3A8;--nn-sidebar:#493326;
+}
+html[data-theme="dark"]{
+ color-scheme:dark;--nn-bg:#211C18;--nn-surface:#302720;--nn-surface2:#49382B;
+ --nn-ink:#F3E8D5;--nn-muted:#C5AE96;--nn-accent:#D6A45F;
+ --nn-gold:#E0B879;--nn-line:#66503D;--nn-sidebar:#19130F;
+}
+html,body{min-height:100%;transition:background-color .25s,color .25s}
+body{background-color:var(--nn-bg)!important;color:var(--nn-ink)!important}
+.theme-toggle{
+ position:fixed!important;z-index:100000!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;padding:11px 15px!important;border:1px solid var(--nn-line)!important;
+ border-radius:999px!important;background:var(--nn-surface)!important;color:var(--nn-ink)!important;
+ box-shadow:0 8px 24px rgba(50,32,18,.16)!important;font:700 13px "Vazirmatn",sans-serif!important;
+ cursor:pointer!important;transition:.2s!important
+}
+.theme-toggle:hover{transform:translateY(-2px);background:var(--nn-surface2)!important}
+.theme-toggle--admin{top:18px;left:20px}
+.theme-toggle--teacher{top:22px;right:22px;border-radius:14px!important}
+.theme-toggle--manager{bottom:22px;left:22px;border-radius:12px!important}
+.theme-toggle--parent{top:86px;left:22px;border-radius:7px!important}
+.theme-toggle--student{bottom:24px;right:24px;border-radius:18px 5px 18px 5px!important}
+.theme-toggle--deputy{top:20px;right:290px;border-radius:50px 12px 50px 12px!important}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .min-h-screen,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .page,
+html[data-theme="dark"] .shell,
+html[data-theme="dark"] .app{background-color:var(--nn-bg)!important;color:var(--nn-ink)!important}
+html[data-theme="dark"] aside,
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .sidebar{background:var(--nn-sidebar)!important;color:var(--nn-ink)!important}
+html[data-theme="dark"] header,
+html[data-theme="dark"] .top,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .navbar{color:var(--nn-ink)}
+html[data-theme="dark"] section,
+html[data-theme="dark"] article,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .entry-card,
+html[data-theme="dark"] .gate form,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .quick-card{
+ background-color:var(--nn-surface)!important;color:var(--nn-ink)!important;border-color:var(--nn-line)!important
+}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,
+html[data-theme="dark"] p,html[data-theme="dark"] label,html[data-theme="dark"] small,
+html[data-theme="dark"] strong,html[data-theme="dark"] b{color:inherit}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:#211C18!important;color:#F3E8D5!important;border-color:var(--nn-line)!important
+}
+html[data-theme="dark"] a{color:inherit}
+html[data-theme="dark"] .btn,html[data-theme="dark"] button:not(.theme-toggle),
+html[data-theme="dark"] .submit{border-color:var(--nn-line)}
+/* Warm palette remapping for legacy panel variables */
+:root{--pink:#A66A3F;--pink-light:#F3E8D5;--pink-soft:#EAD9C2;--navy:#493326;
+ --sky:#EAD9C2;--lilac:#D6A45F;--white:#FFFDF8;--bg:#F8F1E6;--text:#3B2A20;
+ --surface:#FFFDF8;--muted:#806D5D;--line:#D9C3A8}
+html[data-theme="dark"]{--pink:#D6A45F;--pink-light:#49382B;--pink-soft:#49382B;--navy:#19130F;
+ --sky:#49382B;--lilac:#806044;--white:#302720;--bg:#211C18;--text:#F3E8D5;
+ --surface:#302720;--muted:#C5AE96;--line:#66503D}
+
+/* ===== Final warm palette overrides for legacy pages (light + dark) ===== */
+body{background:var(--nn-bg)!important;color:var(--nn-ink)!important}
+/* Panel selection page */
+.navbar{background:linear-gradient(100deg,#493326,#765238)!important}
+.navbar .logo,.navbar .pink{color:#FFFDF8!important}
+.home-btn{background:#FFFDF8!important;color:#493326!important;border:1px solid #D9C3A8!important}
+.hero h1,.hero h1 span,.role-card h3,.role-card .role-icon{color:#493326!important}
+.hero p,.section-title p,.role-card p,footer{color:#806D5D!important}
+.role-card.manager,.role-card.deputy,.role-card.teachers{background:linear-gradient(145deg,#FFFDF8,#F0E2CE)!important;border:1px solid #D9C3A8!important;color:#3B2A20!important}
+.role-button{background:linear-gradient(100deg,#A66A3F,#D6A45F)!important;color:#fff!important}
+/* Authentication pages */
+.login-page{background:radial-gradient(circle at 85% 15%,rgba(214,164,95,.16),transparent 32%),radial-gradient(circle at 15% 85%,rgba(166,106,63,.12),transparent 35%),linear-gradient(135deg,#F8F1E6,#F3E8D5)!important}
+.login-card{background:#FFFDF8!important;border:1px solid #D9C3A8!important;box-shadow:0 20px 60px rgba(73,51,38,.12)!important}
+.login-logo a,.login-card h1,.form-group label{color:#493326!important}
+.login-icon{background:linear-gradient(135deg,#F3E8D5,#EAD9C2)!important;color:#A66A3F!important;box-shadow:0 10px 25px rgba(73,51,38,.10)!important}
+.login-subtitle,.back-link{color:#806D5D!important}
+.input-wrapper input{background:#F8F1E6!important;border-color:#D9C3A8!important;color:#3B2A20!important}
+.input-wrapper input:focus{border-color:#A66A3F!important;box-shadow:0 0 0 4px rgba(166,106,63,.12)!important}
+.login-button{background:linear-gradient(120deg,#A66A3F,#D6A45F)!important;box-shadow:0 10px 25px rgba(166,106,63,.20)!important}
+/* Manager dashboard: replace hard-coded Tailwind palette classes */
+body[class*="bg-[#"]{background:#F8F1E6!important;color:#3B2A20!important}
+[class*="bg-[#101A3A]"],[class*="bg-[#101a3a]"]{background:#493326!important;color:#FFFDF8!important}
+[class*="bg-[#253D7A]"],[class*="bg-[#253d7a]"]{background:#765238!important}
+[class*="bg-[#F8F5FF]"],[class*="bg-[#f8f5ff]"]{background:#F8F1E6!important}
+[class*="bg-[#E9DDFB]"],[class*="bg-[#DCEEFF]"],[class*="bg-[#FFD5E8]"],[class*="bg-[#DDF8F5]"]{background:#F3E8D5!important}
+[class*="text-[#7651BD]"],[class*="text-[#2876B8]"],[class*="text-[#E83B91]"],[class*="text-[#159B8F]"]{color:#A66A3F!important}
+[class*="text-[#101A3A]"],[class*="text-[#101a3a]"]{color:#3B2A20!important}
+[class*="text-[#7B829D]"],[class*="text-[#9BA2B5]"]{color:#806D5D!important}
+[class*="border-[#EEF0F6]"],[class*="border-[#E8EAF2]"]{border-color:#D9C3A8!important}
+/* Dashboard cards and header */
+html:not([data-theme="dark"]) .stat-card,html:not([data-theme="dark"]) .quick-card,
+html:not([data-theme="dark"]) .login-card{background:#FFFDF8!important}
+html[data-theme="dark"] .navbar{background:linear-gradient(100deg,#19130F,#493326)!important}
+html[data-theme="dark"] .role-card.manager,html[data-theme="dark"] .role-card.deputy,html[data-theme="dark"] .role-card.teachers{background:linear-gradient(145deg,#302720,#49382B)!important;color:#F3E8D5!important}
+html[data-theme="dark"] .login-page{background:linear-gradient(135deg,#211C18,#302720)!important}
+html[data-theme="dark"] .login-card{background:#302720!important}
+html[data-theme="dark"] [class*="bg-[#"]{background-color:#302720!important;color:#F3E8D5!important}
+html[data-theme="dark"] [class*="text-[#"]{color:#F3E8D5!important}

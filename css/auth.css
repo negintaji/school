@@ -314,3 +314,370 @@ body {
     }
 
 }
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: "Vazirmatn", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 15%, #ead9c2 0, transparent 30%),
+        radial-gradient(circle at 10% 85%, #f0dfc9 0, transparent 32%),
+        #f8f1e6;
+    color: #3b2a20;
+}
+
+/* نوار بالای صفحه */
+.topbar {
+    min-height: 76px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #493326;
+    color: #fffdf8;
+    box-shadow: 0 5px 20px rgba(50, 32, 18, .12);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fffdf8;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #a66a3f;
+    color: white;
+}
+
+.logo .pink {
+    color: #e6bd83;
+}
+
+.back-link {
+    color: #fff4e5;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.back-link:hover {
+    color: #e6bd83;
+}
+
+/* چیدمان اصلی */
+.layout {
+    width: min(1100px, 92%);
+    min-height: calc(100vh - 140px);
+    margin: auto;
+    padding: 65px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+}
+
+/* بخش معرفی */
+.intro {
+    flex: 1;
+    max-width: 520px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background: #ead9c2;
+    color: #805333;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.intro h1 {
+    margin: 24px 0 14px;
+    font-size: 38px;
+    font-weight: 900;
+    color: #493326;
+}
+
+.intro h1 span {
+    color: #a66a3f;
+}
+
+.intro > p {
+    color: #806d5d;
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+.benefits {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #594334;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.benefit i {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #ead9c2;
+    color: #a66a3f;
+}
+
+/* کارت ورود */
+.card {
+    width: 430px;
+    flex-shrink: 0;
+    padding: 38px 35px;
+    border: 1px solid #e6d5bf;
+    border-radius: 26px;
+    background: #fffdf8;
+    box-shadow: 0 20px 55px rgba(73, 51, 38, .12);
+    text-align: center;
+}
+
+.card-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 23px;
+    background: linear-gradient(135deg, #ead9c2, #d6a45f);
+    color: #493326;
+    font-size: 30px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    color: #493326;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.sub {
+    margin: 0 0 28px;
+    color: #806d5d;
+    font-size: 13px;
+}
+
+/* فیلدهای فرم */
+.field {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #493326;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input {
+    position: relative;
+}
+
+.input i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a66a3f;
+}
+
+.input input {
+    width: 100%;
+    height: 52px;
+    padding: 0 45px 0 14px;
+    border: 1px solid #e2d2bd;
+    border-radius: 13px;
+    outline: none;
+    background: #faf6ef;
+    color: #493326;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.input input:focus {
+    border-color: #a66a3f;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(166, 106, 63, .12);
+}
+
+.input input::placeholder {
+    color: #a99785;
+}
+
+/* گزینه‌های فرم */
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 0 23px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #806d5d;
+}
+
+.remember input {
+    accent-color: #a66a3f;
+}
+
+.options a {
+    color: #a66a3f;
+    text-decoration: none;
+}
+
+.options a:hover {
+    color: #493326;
+}
+
+/* دکمه ورود */
+.submit {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #a66a3f, #765238);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(118, 82, 56, .2);
+    transition: .25s;
+}
+
+.submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 26px rgba(118, 82, 56, .28);
+}
+
+/* پابرگ */
+footer {
+    padding: 18px;
+    text-align: center;
+    color: #806d5d;
+    font-size: 12px;
+}
+
+/* حالت تاریک */
+html[data-theme="dark"] body {
+    background: #211c18;
+    color: #f3e8d5;
+}
+
+html[data-theme="dark"] .topbar {
+    background: #19130f;
+}
+
+html[data-theme="dark"] .card {
+    background: #302720;
+    border-color: #66503d;
+}
+
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .intro h1 {
+    color: #f3e8d5;
+}
+
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .intro > p,
+html[data-theme="dark"] .benefit,
+html[data-theme="dark"] footer {
+    color: #c5ae96;
+}
+
+html[data-theme="dark"] .input input {
+    background: #211c18;
+    color: #f3e8d5;
+    border-color: #66503d;
+}
+
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .benefit i {
+    background: #49382b;
+    color: #e0b879;
+}
+
+/* موبایل */
+@media (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+        gap: 35px;
+        padding: 40px 0;
+    }
+
+    .intro {
+        width: 100%;
+    }
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 430px;
+    }
+}
+
+@media (max-width: 500px) {
+    .topbar {
+        padding: 13px 4%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .card {
+        padding: 30px 22px;
+    }
+}
